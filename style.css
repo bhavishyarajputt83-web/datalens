@@ -1,0 +1,26 @@
+:root{--bg:#0f172a;--panel:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#4ade80;--amber:#fbbf24;--line:#334155}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{display:flex;gap:14px;align-items:center;padding:20px;max-width:1100px;margin:auto}
+header h1{margin:0;font-size:1.7rem}header p{margin:2px 0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:0 16px 32px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.panel h2{margin-top:0;font-size:1.15rem}
+#drop{border:2px dashed var(--accent);border-radius:12px;padding:28px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+#drop.drag{background:#0c2a3f}#drop span{color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{background:var(--accent);color:#082f49;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:default}
+select,input,textarea{background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{width:100%;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{font-size:1.5rem;display:block;color:var(--accent)}.card span{color:var(--muted);font-size:.85rem}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+th{color:var(--accent)}th.sortable{cursor:pointer}
+.hint{color:var(--muted);font-size:.88rem}
+#chart svg{width:100%;height:auto;background:#0b1220;border-radius:10px}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;background:#0c2a3f;color:var(--accent);font-size:.78rem}
+.warn{color:var(--amber)}.good{color:var(--green)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.88rem}
+@media(max-width:480px){header{padding:14px}.panel{padding:13px}}

@@ -1,0 +1,1 @@
+{"name":"datalens","version":"0.1.0","description":"Open-source in-browser CSV data explorer for analysts. Data never leaves your browser.","type":"module","license":"MIT","author":"Bhavishya Rajput","scripts":{"test":"node --test","serve":"python3 -m http.server 8000"},"engines":{"node":">=18"}}

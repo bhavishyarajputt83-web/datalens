@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataLens — In-Browser CSV Data Explorer</title>
+<meta name="description" content="Free open-source CSV explorer: profiling, charts, correlation and data-quality checks, entirely in your browser.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="assets/logo.svg">
+</head>
+<body>
+<header>
+  <img src="assets/logo.svg" alt="" width="44" height="44">
+  <div><h1>DataLens</h1><p>Explore CSV data locally — profiling, charts, correlation and quality checks. <strong>Your data never leaves this browser.</strong></p></div>
+</header>
+<main>
+  <section class="panel" id="loader">
+    <div id="drop" tabindex="0" role="button" aria-label="Drop a CSV file here or click to choose">
+      <strong>Drag &amp; drop a CSV file</strong><span>or click to choose (a few MB works well)</span>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="row">
+      <button id="sampleBtn">Load SAMPLE dataset</button>
+      <details><summary>Paste CSV text</summary>
+        <textarea id="paste" rows="6" placeholder="name,score&#10;Asha,91&#10;Ravi,84"></textarea>
+        <button id="pasteBtn">Analyse pasted CSV</button>
+      </details>
+    </div>
+    <p id="status" role="status">No dataset loaded yet. Try the SAMPLE dataset to see every feature.</p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="cards" id="summaryCards"></div>
+
+    <section class="panel"><h2>Column profile</h2><div class="tablewrap"><table id="profileTable"></table></div></section>
+
+    <section class="panel"><h2>Chart</h2>
+      <div class="row">
+        <label>Column <select id="chartCol"></select></label>
+        <label>Second column (line chart) <select id="chartCol2"></select></label>
+      </div>
+      <div id="chart" role="img" aria-label="Chart"></div>
+      <p class="hint" id="chartHint"></p>
+    </section>
+
+    <section class="panel"><h2>Correlation (numeric columns)</h2><div class="tablewrap"><table id="corrTable"></table></div>
+      <p class="hint">Pearson correlation from −1 to 1. Correlation is not causation.</p></section>
+
+    <section class="panel"><h2>Data quality</h2><div id="quality"></div></section>
+
+    <section class="panel"><h2>Data table</h2>
+      <div class="row">
+        <label>Search <input id="search" type="search" placeholder="Filter rows…"></label>
+        <label>Rows per page <select id="pageSize"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+        <button id="prevPage">← Prev</button><span id="pageInfo"></span><button id="nextPage">Next →</button>
+      </div>
+      <div class="tablewrap"><table id="dataTable"></table></div>
+    </section>
+
+    <section class="panel"><h2>Export</h2>
+      <div class="row">
+        <button id="exportCsv">Download cleaned CSV</button>
+        <button id="exportMd">Download Markdown summary</button>
+      </div>
+      <p class="hint">Cleaned CSV trims whitespace and removes exact duplicate rows. Nothing is uploaded.</p>
+    </section>
+  </section>
+</main>
+<footer>DataLens v0.1.0 · Open source (MIT) · Built by Bhavishya Rajput · All analysis runs locally in your browser.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
